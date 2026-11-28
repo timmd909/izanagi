@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -u -e -o pipefail
+
 . {{ borg_client_config_path }}
 
 # some helpers and error handling:

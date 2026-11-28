@@ -4,6 +4,7 @@
     name:
       - build-essential
       - libacl1-dev
+      - libfuse3-dev
       - liblz4-dev
       - libssl-dev
       - libxxhash-dev
@@ -24,7 +25,8 @@
 
 - name: Install Borg 1.4.5
   pip:
-    name: borgbackup
+    # name: borgbackup
+    name: "borgbackup[pyfuse3]"
     version: 1.4.5
     virtualenv: /opt/borg
 
