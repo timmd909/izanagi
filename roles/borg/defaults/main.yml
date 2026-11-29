@@ -41,9 +41,13 @@ borg_client_keep_weekly: 4
 borg_client_keep_monthly: 6
 borg_client_keep_yearly: 1
 
-borg_client_compact_weekday: "0"
-borg_client_compact_hour: "6"
-borg_client_compact_minute: "30"
+# borg_client_compact_weekday: "0"
+# borg_client_compact_hour: "6"
+# borg_client_compact_minute: "30"
+# Set intentially wrong so that every machine needs to override it
+borg_client_compact_weekday: 99
+borg_client_compact_hour: 99
+borg_client_compact_minute: 99
 
 #
 # ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░

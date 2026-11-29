@@ -45,28 +45,28 @@
     group: '{{ item.host }}'
   loop: "{{ borg_clients }}"
 
-# - name: "Verify users' repository directories exist"
-#   file:
-#     path: "/{{ borg_server_repo_dir }}/{{ item.host }}"
-#     state: directory
-#     owner: '{{ item.host }}'
-#     group: '{{ item.host }}'
-#   loop: "{{ borg_clients }}"
+- name: "Verify users' repository directories exist"
+  file:
+    path: "/{{ borg_server_repo_dir }}/{{ item.host }}"
+    state: directory
+    owner: '{{ item.host }}'
+    group: '{{ item.host }}'
+  loop: "{{ borg_clients }}"
 
-# #
-# #  ▙ ▌   ▐      ▐      ▛▀▘  ▐            ▞▀▖   ▜ ▗▀▖
-# #  ▌▌▌▞▀▖▜▀ ▞▀▖ ▜▀ ▞▀▖ ▙▄▌ ▌▜▀ ▌ ▌▙▀▖▞▀▖ ▚▄ ▞▀▖▐ ▐
-# #  ▌▝▌▌ ▌▐ ▖▛▀  ▐ ▖▌ ▌ ▌ ▌ ▌▐ ▖▌ ▌▌  ▛▀  ▖ ▌▛▀ ▐ ▜▀
-# #  ▘ ▘▝▀  ▀ ▝▀▘  ▀ ▝▀  ▘ ▝▀▘ ▀ ▝▀▘▘  ▝▀▘ ▝▀ ▝▀▘ ▘▐
-# #
-# # Do **not** be tempted to init Borg repositories from here.
-# #
-# # 1) it might accidentally wipe out a repository that exists
-# # 2) You need a passphrase when creating a new repo,
-# #    WHICH THE BORG SERVER SHOULD NEVER HAVE!
-# # 3) Therefore the proper pllace to init (with extreme caution)
-# #    would be in the borg-client role, and even that seems like
-# #    a bad idea.
-# # 4) BETTER IDEA: if the repository looks empty, dump a
-# #    an `INSTALL.md` file or something explaining what to do next on
-# #    the client side.
+#
+#  ▙ ▌   ▐      ▐      ▛▀▘  ▐            ▞▀▖   ▜ ▗▀▖
+#  ▌▌▌▞▀▖▜▀ ▞▀▖ ▜▀ ▞▀▖ ▙▄▌ ▌▜▀ ▌ ▌▙▀▖▞▀▖ ▚▄ ▞▀▖▐ ▐
+#  ▌▝▌▌ ▌▐ ▖▛▀  ▐ ▖▌ ▌ ▌ ▌ ▌▐ ▖▌ ▌▌  ▛▀  ▖ ▌▛▀ ▐ ▜▀
+#  ▘ ▘▝▀  ▀ ▝▀▘  ▀ ▝▀  ▘ ▝▀▘ ▀ ▝▀▘▘  ▝▀▘ ▝▀ ▝▀▘ ▘▐
+#
+# Do **not** be tempted to init Borg repositories from here.
+#
+# 1) it might accidentally wipe out a repository that exists
+# 2) You need a passphrase when creating a new repo,
+#    WHICH THE BORG SERVER SHOULD NEVER HAVE!
+# 3) Therefore the proper pllace to init (with extreme caution)
+#    would be in the borg-client role, and even that seems like
+#    a bad idea.
+# 4) BETTER IDEA: if the repository looks empty, dump a
+#    an `INSTALL.md` file or something explaining what to do next on
+#    the client side.
