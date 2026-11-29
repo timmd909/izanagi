@@ -9,6 +9,9 @@
     reload: true
     sysctl_file: "/etc/sysctl.d/99-fs-inotify-limits.conf"
 
+- name: Install timezone data
+  apt: name=tzdata state=present
+
 - name: Set timezone to Eastern
   timezone:
     name: America/New_York
