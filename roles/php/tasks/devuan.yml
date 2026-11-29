@@ -12,30 +12,55 @@
   args:
     creates: /usr/share/keyrings/sury-php.gpg
 
-- name: Add repo source
-  lineinfile:
-    create: true
-    state: present
-    regex: '^deb.*'
-    line: deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ trixie main
-    path: /etc/apt/sources.list.d/sury-php.list
-
 - name: Install PHP
   apt:
     state: present
     update_cache: true
     name:
-      - php8.5
+      - php
       - composer
-      - php8.5-bcmath
-      - php8.5-cli
-      - php8.5-common
-      - php8.5-curl
-      - php8.5-intl
-      - php8.5-mbstring
-      - php8.5-mysql
-      # # - php8.5-opcache <- should already be a part of PHP... double check that it's enabled
-      - php8.5-pcov
-      - php8.5-readline
-      - php8.5-xml
-      - php8.5-zip
+      - php-bcmath
+      - php-cli
+      - php-common
+      - php-curl
+      - php-intl
+      - php-mbstring
+      - php-mysql
+      # # - php-opcache <- should already be a part of PHP... double check that it's enabled
+      - php-pcov
+      - php-readline
+      - php-xml
+      - php-zip
+
+#
+# sury-php doesn't seem to work well w/ devuan + borg....
+# leaving php at 8.4 for now then
+#
+
+# - name: Add repo source
+#   lineinfile:
+#     create: true
+#     state: present
+#     regex: '^deb.*'
+#     line: deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ trixie main
+#     path: /etc/apt/sources.list.d/sury-php.list
+
+# - name: Install PHP
+#   apt:
+#     state: present
+#     update_cache: true
+#     name:
+#       - php8.5
+#       - composer
+#       - php8.5-bcmath
+#       - php8.5-cli
+#       - php8.5-common
+#       - php8.5-curl
+#       - php8.5-intl
+#       - php8.5-mbstring
+#       - php8.5-mysql
+#       # # - php8.5-opcache <- should already be a part of PHP... double check that it's enabled
+#       - php8.5-pcov
+#       - php8.5-readline
+#       - php8.5-xml
+#       - php8.5-zip
