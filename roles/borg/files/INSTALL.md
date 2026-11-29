@@ -8,7 +8,7 @@ client's `host_vars/` config file.
 Once the new passphrase has been noted, do the following:
 
 ```bash
-mount -t sshfs alexandria:/media/repositories/$HOSTNAME /mnt
+mount -t sshfs alexandria:/mnt/repositories/$HOSTNAME /mnt
 borg init --encryption=repokey /mnt
 ```
 
