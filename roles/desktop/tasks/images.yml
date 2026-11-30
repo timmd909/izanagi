@@ -1,0 +1,14 @@
+- name: Install Gimp
+  apt: name=gimp state=present
+
+- name: Install Inkscape
+  apt: name=inkscape state=present
+
+- name: Install Krita
+  apt: name=krita state=present
+
+- name: Add image libraries
+  apt:
+    name:
+      - libheif-plugin-libde265
+    state: present
