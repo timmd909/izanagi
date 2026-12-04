@@ -1,0 +1,15 @@
+- name: Check for Dive installation
+  stat: path=/usr/bin/dive
+  register: dive_binary
+
+- name: Download dive
+  get_url:
+    url: "https://github.com/wagoodman/dive/releases/download/v{{ dev_machine_dive_version }}/dive_{{ dev_machine_dive_version }}_linux_amd64.deb"
+    dest: "/tmp/dive_{{ dev_machine_dive_version }}_linux_amd64.deb"
+  when: not dive_binary.stat.exists
+
+- name: Install dive
+  shell: "dpkg -i dive_{{ dev_machine_dive_version }}_linux_amd64.deb"
+  args:
+    chdir: /tmp
+  when: not dive_binary.stat.exists

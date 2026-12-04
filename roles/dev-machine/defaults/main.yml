@@ -1,1 +1,7 @@
 dev_machine_install_vscodium: true
+
+# Find the latest with:
+# curl -sL "https://api.github.com/repos/wagoodman/dive/releases/latest" | \
+#   grep '"tag_name":' \
+#   sed -E 's/.*"v([^"]+)".*/\1/'
+dev_machine_dive_version: 0.13.1
