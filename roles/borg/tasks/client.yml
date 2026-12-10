@@ -18,7 +18,7 @@
 - name: Install Borg backup cronjob
   cron:
     name: "Borg Backup"
-    job: /usr/local/sbin/run-backup
+    job: "/usr/local/sbin/run-backup > /tmp/run-backup.log"
     weekday: "{{ borg_client_backup_weekday }}"
     hour: "{{ borg_client_backup_hour }}"
     minute: "{{ borg_client_backup_minute }}"
@@ -26,7 +26,7 @@
 - name: Install Borg compact cronjob
   cron:
     name: "Borg Compact"
-    job: /usr/local/sbin/compact-backup
+    job: "/usr/local/sbin/compact-backup > /tmp/compact-backup.log"
     weekday: "{{ borg_client_compact_weekday }}"
     hour: "{{ borg_client_compact_hour }}"
     minute: "{{ borg_client_compact_minute }}"
