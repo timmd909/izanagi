@@ -1,3 +1,4 @@
 export BORG_REPO="ssh://{{ hostname }}@alexandria.lan:22/mnt/repositories/{{ hostname }}"
 export BORG_PASSPHRASE="{{ borg_client_passphrase | default('super secret password') }}"
 export BORG_BACKUPS_DIR="{{ borg_client_mount }}"
+export BORG_BIN="/usr/local/bin/borg"
