@@ -11,14 +11,14 @@ trap 'echo $( date ) Backup interrupted >&2; exit 2' INT TERM
 # Backup the most important directories into an archive named after
 # the machine this script is currently running on:
 
-borg create \
-  --verbose \
-  --filter AME \
-  --list --stats \
-  --show-rc \
-  --compression lz4 \
+$BORG_BIN create           \
+  --verbose                \
+  --filter AME             \
+  --list --stats           \
+  --show-rc                \
+  --compression lz4        \
 {{ borg_client_excludes }} \
-  ::'{hostname}-{now}' \
+  ::'{hostname}-{now}'     \
 {{ borg_client_includes -}}
 
 BACKUP_EXIT=$?
@@ -30,7 +30,7 @@ info "Prune repository"
 # limit prune's operation to this machine's archives and not apply to
 # other machines' archives also:
 
-borg prune                        \
+$BORG_BIN prune                   \
   --list                          \
   --glob-archives '{hostname}-*'  \
   --show-rc                       \
@@ -46,7 +46,7 @@ PRUNE_EXIT=$?
 #
 # info "Compacting repository"
 #
-# borg compact
+# $BORG_BIN compact
 #
 # COMPACT_EXIT=$?
 
